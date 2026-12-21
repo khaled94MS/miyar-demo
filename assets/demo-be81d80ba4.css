@@ -144,6 +144,10 @@ table.kpis { inline-size: 100%; border-collapse: collapse; font-size: 13px; }
 .org-name, .kpi-card-name, .brief-pt, .brief-kpis li, .slide h2, .slide h3 { min-inline-size: 0; }   /* not th.kpi: the KPI column keeps its 220px */
 .kpis tr.composite th.kpi { font-weight: 650; }
 .kpis tr.sub th.kpi { padding-inline-start: 34px; font-weight: 400; }
+.kpis tr.kr th.kpi { padding-inline-start: 58px; font-weight: 400; color: var(--ink-2); }   /* key results under an objective */
+.kpis tr.kr.top th.kpi { padding-inline-start: 34px; }
+.kpis tr.kr td, .kpis tr.kr th { font-size: var(--text-sm); }
+.kpis tr.obj th.kpi { font-weight: 600; }
 .kpis tr.off td, .kpis tr.off th { color: var(--ink-2); }
 .kpis tr.off .lv { opacity: 0.7; }
 .kpis .block { display: block; font-size: var(--text-sm); }
@@ -336,6 +340,9 @@ table.kpis caption:not(.sr-only) { caption-side: top; text-align: start; font-we
 .cal-fill { position: absolute; inset-block: 0; inset-inline-start: 0; background: currentColor; border-radius: var(--radius-sm); }
 .cal-exp { position: absolute; inset-block: -4px; inline-size: 0; border-inline-start: 2px dashed var(--ink); }
 .cal-mark { font-weight: 600; }
+.cal-track.cal-own { color: var(--ink-2); }   /* own calibration bands: neutral ink, not a status color */
+.cal-band { font-weight: 600; color: var(--ink); }
+.legend .cal-band { font-weight: 400; margin-inline-end: var(--space-3); }
 .cal-list { padding-inline-start: calc(12rem + var(--space-5)); padding-block: var(--space-1) var(--space-2); }
 @media (max-width: 720px) { .cal-row { grid-template-columns: 1fr; } .cal-list { padding-inline-start: var(--space-2); } }
 

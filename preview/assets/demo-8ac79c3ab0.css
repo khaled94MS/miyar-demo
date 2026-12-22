@@ -453,7 +453,7 @@ bdi.num { display: inline-block; direction: ltr; unicode-bidi: isolate; font-var
 .lv-na { color: var(--st-na); }
 /* the ruler is a button (keyboard and tap reach it, design expert Dec 22), so the button look is reset */
 .ruler { position: relative; display: block; inline-size: 100%; max-inline-size: 520px; margin: 0; padding: 22px 0 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
-.ruler > span { display: block; }
+.ruler > span:not(.ruler-tip) { display: block; }
 .ruler:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; border-radius: var(--radius-sm); }
 .ruler-row { max-inline-size: 140px; min-inline-size: 96px; padding-block: 8px; }
 .ruler-row > .ruler-tip { inset-block-end: calc(100% - 2px); }

@@ -178,10 +178,14 @@ table.kpis { inline-size: 100%; border-collapse: collapse; font-size: var(--text
 .cards td { white-space: nowrap; }
 .cards thead th, .cards thead th.n { white-space: normal; }   /* headers may take two lines; the cells keep one */
 .cards td.wrap { white-space: normal; }   /* chips and names stack rather than widen the table */
-.cards td.wrap .chip { white-space: nowrap; }
 .cards td.wrap .chip { display: inline-block; }
 .cards td { padding-inline: 6px; }
-.cards th.kpi { min-inline-size: 150px; }   /* Home names are scorecard names, shorter than KPI names */
+/* fixed shared columns: each group's table has the same widths, and the whole table fits 1280px with the menu open */
+table.cards { table-layout: fixed; }
+.cards .c-name { inline-size: 15%; } .cards .c-score { inline-size: 22%; } .cards .c-chg { inline-size: 9%; } .cards .c-trend { inline-size: 9%; }
+.cards .c-prog { inline-size: 7%; } .cards .c-wait { inline-size: 14%; } .cards .c-attn { inline-size: 13%; } .cards .c-rev { inline-size: 11%; }
+.cards th.kpi { min-inline-size: 0; }
+.cards td.wrap .chip { max-inline-size: 100%; white-space: normal; }
 .cards td.wrap > .muted { white-space: nowrap; }
 /* numbers in the Verified column line up on the right in both languages (design expert, Dec 22) */
 .cards .score .num-cell { display: inline-block; min-inline-size: 4.2em; text-align: right; font-variant-numeric: tabular-nums; }
@@ -509,6 +513,12 @@ bdi.num { display: inline-block; direction: ltr; unicode-bidi: isolate; font-var
   .story { break-inside: avoid; }
   .ruler-tip { display: none !important; }
   .ruler-zone, .ruler-mark, .ruler-track { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+
+/* short windows (800px tall): the whole menu fits without scrolling (design expert, Dec 22) */
+@media (max-height: 820px) and (min-width: 761px) {
+  .nav-item { min-block-size: 26px; }
+  .nav-group + .nav-group { margin-block-start: var(--space-1); }
 }
 
 /* demo page only: the "choose a person" page and the demo bar (tokens and logical properties, as in src/styles.css) */

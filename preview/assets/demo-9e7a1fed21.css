@@ -181,6 +181,8 @@ table.kpis { inline-size: 100%; border-collapse: collapse; font-size: var(--text
 .cards td.wrap .chip, .cards .nm { white-space: nowrap; }
 .cards td.wrap .chip { display: inline-block; }
 .cards .attn { min-inline-size: 120px; }
+.cards th.kpi { min-inline-size: 150px; }   /* Home names are scorecard names, shorter than KPI names */
+.cards td.wrap > .muted { white-space: nowrap; }
 /* numbers in the Verified column line up on the right in both languages (design expert, Dec 22) */
 .cards .score .num-cell { display: inline-block; min-inline-size: 4.2em; text-align: right; font-variant-numeric: tabular-nums; }
 .cards .num { font-variant-numeric: tabular-nums; }

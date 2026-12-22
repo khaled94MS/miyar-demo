@@ -422,7 +422,7 @@ table.kpis caption:not(.sr-only) { caption-side: top; text-align: start; font-we
 /* ---------- New design (plan piece 2): story band on reading screens, score ruler ---------- */
 /* The band is not a box: a line under it, like every other section (design expert, Dec 20: one short band at the top,
    one sentence and one 32–40px number, dense content right under it). */
-.story { display: grid; gap: var(--space-3); padding-block: var(--space-1) var(--space-4); border-block-end: 1px solid var(--line); }
+.story { display: grid; gap: var(--space-3); padding-block: var(--space-1) var(--space-2); }   /* the next section's own top line closes it (no double line) */
 .story-caveat { margin: 0; padding-inline-start: var(--space-3); border-inline-start: 3px solid var(--st-amber); font-weight: 600; }
 .story-caveat .shape { color: var(--st-amber); }
 .story-main { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-3) var(--space-6); }

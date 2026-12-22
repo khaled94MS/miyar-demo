@@ -436,6 +436,9 @@ table.kpis caption:not(.sr-only) { caption-side: top; text-align: start; font-we
 .story-attn { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-1); }
 .story-attn li { display: flex; align-items: baseline; gap: var(--space-2); }
 .story-attn-t { color: var(--ink); }
+/* a number inside an Arabic sentence (isolate() in pages/story.tsx): an inline block keeps "97.5%" and "−18.0" whole;
+   the isolate marks alone still let Chrome draw "%97.5" and "18.0−" in the preview (Dec 22). Same fix as Mizan 2.0. */
+bdi.num { display: inline-block; direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
 .story-next { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 
 /* Score ruler (from Mizan): a fixed 50–120% scale; zones from the customer's own boundaries (set by ScoreRuler); the

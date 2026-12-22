@@ -543,6 +543,15 @@ fieldset.checks legend { font-weight: 600; margin-block-end: var(--space-1); pad
 /* a flex cell left the actions column's lines out of step with the row; keep it a table cell */
 .access td.row-actions, .roles td.row-actions { display: table-cell; }
 .ra-msg:empty { margin: 0; }
+/* role picker: each role with its one-line description (design expert) */
+fieldset.role-pick { display: flex; flex-direction: column; gap: var(--space-2); }
+fieldset.role-pick .radio { align-items: flex-start; }
+fieldset.role-pick .radio input { margin-block-start: 3px; }
+/* the remove mark on a role chip: a larger target */
+.chip-x { min-inline-size: 32px; min-block-size: 32px; }
+.story-big.words { font-size: var(--text-xl); letter-spacing: 0; }
+.brief-points .lv-plain .shape { color: var(--ink-2); }
+.brief-big.words { font-size: var(--text-xl); }
 
 /* demo page only: the "choose a person" page and the demo bar (tokens and logical properties, as in src/styles.css) */
 .demo-pick { min-block-size: 100vh; display: flex; align-items: center; justify-content: center; padding: var(--space-5); background: var(--bg, var(--surface)); color: var(--ink); }

@@ -447,8 +447,10 @@ table.kpis caption:not(.sr-only) { caption-side: top; text-align: start; font-we
 .ruler-track { position: relative; block-size: 8px; border-radius: 2px; background: var(--line-soft); }
 .ruler-row .ruler-track { block-size: 6px; }
 .ruler-zone { position: absolute; inset-block: 0; }
-.zone-red { background: var(--zone-red); } .zone-amber { background: var(--zone-amber); } .zone-green { background: var(--zone-green); }
-.zone-blue { background: var(--zone-blue); } .zone-top { background: var(--zone-top); }
+/* the zone tints alone were too faint to read the bands on screen (preview, Dec 22): a quarter of each status color */
+.zone-red { background: color-mix(in srgb, var(--st-red) 26%, var(--surface)); } .zone-amber { background: color-mix(in srgb, var(--st-amber) 26%, var(--surface)); }
+.zone-green { background: color-mix(in srgb, var(--st-green) 26%, var(--surface)); } .zone-blue { background: color-mix(in srgb, var(--st-blue) 26%, var(--surface)); }
+.zone-top { background: color-mix(in srgb, var(--st-top) 30%, var(--surface)); }
 .ruler-mark { position: absolute; inset-block: -5px; inline-size: 3px; margin-inline-start: -1.5px; border-radius: 1px; background: currentColor; }
 .ruler-row .ruler-mark { inset-block: -4px; }
 .ruler-val { position: absolute; inset-block-end: calc(100% + 2px); inset-inline-start: 50%; transform: translateX(-50%); font-size: var(--text-sm); font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }

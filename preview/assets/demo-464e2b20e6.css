@@ -104,6 +104,11 @@ button, input, select { font: inherit; color: inherit; }
 .big-label { font-size: var(--text-sm); color: var(--ink-2); text-transform: uppercase; letter-spacing: 0.04em; }
 [dir="rtl"] .big-label { letter-spacing: 0; }
 .big-value { font-size: var(--text-xl); font-weight: 600; font-variant-numeric: tabular-nums; }
+/* new design: the scorecard's key number (Verified, or the one score before any review) at the story size, 36px */
+.big-main .big-value { font-size: var(--text-2xl); line-height: 1.05; letter-spacing: -0.01em; }
+.scores { align-items: flex-start; }
+.result-lead { flex: 1 1 440px; min-inline-size: 0; display: grid; gap: var(--space-3); }
+.result > .facts { flex: 0 1 360px; }
 .facts { flex: 1 1 320px; display: flex; flex-direction: column; gap: 4px; }
 .fact { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .fact.warn { font-weight: 600; }
@@ -168,6 +173,8 @@ table.kpis { inline-size: 100%; border-collapse: collapse; font-size: var(--text
 .summary { display: flex; flex-direction: column; gap: var(--space-2); }
 .group h2 { margin: 0 0 var(--space-2); font-size: var(--text-md); font-weight: 600; }
 .cards .score { white-space: nowrap; }
+/* numbers in the Verified column line up on the right in both languages (design expert, Dec 22) */
+.cards .score .num-cell { display: inline-block; min-inline-size: 4.2em; text-align: right; font-variant-numeric: tabular-nums; }
 .cards .num { font-variant-numeric: tabular-nums; }
 .cards .attn .chip, .cards td .chip { margin-inline-end: 4px; margin-block-end: 2px; }
 .cards a { color: var(--ink); }
@@ -444,17 +451,26 @@ bdi.num { display: inline-block; direction: ltr; unicode-bidi: isolate; font-var
 /* Score ruler (from Mizan): a fixed 50–120% scale; zones from the customer's own boundaries (set by ScoreRuler); the
    marker carries the level color and the number is written on the ruler, so nothing depends on hover */
 .lv-na { color: var(--st-na); }
-.ruler { position: relative; inline-size: 100%; max-inline-size: 520px; padding-block-start: 22px; }
+/* the ruler is a button (keyboard and tap reach it, design expert Dec 22), so the button look is reset */
+.ruler { position: relative; display: block; inline-size: 100%; max-inline-size: 520px; margin: 0; padding: 22px 0 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+.ruler > span { display: block; }
 .ruler:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; border-radius: var(--radius-sm); }
 .ruler-row { max-inline-size: 140px; min-inline-size: 96px; padding-block: 8px; }
+.ruler-row > .ruler-tip { inset-block-end: calc(100% - 2px); }
 .ruler-track { position: relative; block-size: 8px; border-radius: 2px; background: var(--line-soft); }
 .ruler-row .ruler-track { block-size: 6px; }
 .ruler-zone { position: absolute; inset-block: 0; }
-/* the zone tints alone were too faint to read the bands on screen (preview, Dec 22): a quarter of each status color */
-.zone-red { background: color-mix(in srgb, var(--st-red) 26%, var(--surface)); } .zone-amber { background: color-mix(in srgb, var(--st-amber) 26%, var(--surface)); }
-.zone-green { background: color-mix(in srgb, var(--st-green) 26%, var(--surface)); } .zone-blue { background: color-mix(in srgb, var(--st-blue) 26%, var(--surface)); }
-.zone-top { background: color-mix(in srgb, var(--st-top) 30%, var(--surface)); }
-.ruler-mark { position: absolute; inset-block: -5px; inline-size: 3px; margin-inline-start: -1.5px; border-radius: 1px; background: currentColor; }
+/* zone tints: about two fifths of each status color, so the bands read on screen, on paper and without color vision
+   (design expert, Dec 22: a quarter was too pale in light mode and dim in dark mode); the zone names under the ruler
+   carry the level shapes too */
+:root { --zone-mix: 40%; }
+:root[data-theme="dark"] { --zone-mix: 55%; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --zone-mix: 55%; } }
+@media print { :root, :root[data-theme="dark"], :root:not([data-theme="light"]) { --zone-mix: 40%; } }
+.zone-red { background: color-mix(in srgb, var(--st-red) var(--zone-mix), var(--surface)); } .zone-amber { background: color-mix(in srgb, var(--st-amber) var(--zone-mix), var(--surface)); }
+.zone-green { background: color-mix(in srgb, var(--st-green) var(--zone-mix), var(--surface)); } .zone-blue { background: color-mix(in srgb, var(--st-blue) var(--zone-mix), var(--surface)); }
+.zone-top { background: color-mix(in srgb, var(--st-top) var(--zone-mix), var(--surface)); }
+.ruler-mark { position: absolute; inset-block: -5px; inline-size: 3px; margin-inline-start: -1.5px; border-radius: 1px; background: currentColor; box-shadow: 0 0 0 1.5px var(--surface); }   /* a surface-colored edge keeps the marker apart from a zone of its own color */
 .ruler-row .ruler-mark { inset-block: -4px; }
 .ruler-val { position: absolute; inset-block-end: calc(100% + 2px); inset-inline-start: 50%; transform: translateX(-50%); font-size: var(--text-sm); font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
 [dir="rtl"] .ruler-val { transform: translateX(50%); }
@@ -467,7 +483,15 @@ bdi.num { display: inline-block; direction: ltr; unicode-bidi: isolate; font-var
 .ruler-ticks span:first-child { transform: none; }
 .ruler-ticks span:last-child { transform: none; inset-inline-start: auto !important; inset-inline-end: 0; }
 .ruler-tip { position: absolute; z-index: 4; inset-block-end: calc(100% + 2px); inset-inline-start: 0; display: none; max-inline-size: 320px; padding: var(--space-1) var(--space-2); border-radius: var(--radius-sm); background: var(--ink); color: var(--surface); font-size: var(--text-sm); line-height: 1.4; }
-.ruler:hover .ruler-tip, .ruler:focus .ruler-tip { display: block; }
+.ruler:hover .ruler-tip, .ruler:focus-visible .ruler-tip, .ruler-open .ruler-tip { display: block; }
+.ruler-names { position: relative; block-size: 18px; margin-block-start: 2px; font-size: var(--text-xs); white-space: nowrap; }
+.ruler-names > span { position: absolute; transform: translateX(-50%); }
+[dir="rtl"] .ruler-names > span { transform: translateX(50%); }
+.ruler-names .shape { margin-inline-end: 2px; }
+/* the scorecard's top: sentence, ruler and next step under the Reported and Verified numbers */
+.result-story { display: grid; gap: var(--space-3); }
+/* the small ruler in a table row sits under the number, in the same cell */
+.cell-ruler { display: block; margin-block-start: 2px; }
 .ruler-band:hover .ruler-tip, .ruler-band:focus .ruler-tip { inset-block-end: auto; inset-block-start: calc(100% + 4px); }
 @media print {
   .story { break-inside: avoid; }
@@ -500,3 +524,15 @@ html:has(.demo-bar) .main-col { padding-block-end: var(--demo-room); }
 html:has(.demo-bar) .drawer-body { padding-block-end: calc(var(--demo-room) + var(--space-4)); }
 html:has(.demo-bar) .scrim:not(.drawer-scrim) { padding-block-end: var(--demo-room); }   /* the drawer keeps its full height; its body has the room */
 @media print { html:has(.demo-bar) .main-col { padding-block-end: 0; } }
+/* new design (design expert, Dec 22: the bar still covered the last table rows): on wide screens with the full menu the
+   bar sits in the menu column, above the signed-in person, so it never covers the page. The menu list keeps room for
+   it. Narrow screens and the folded menu keep the bar at the bottom corner, with the room under the page as before. */
+@media (min-width: 761px) {
+  html:has(.nav:not(.collapsed)) .demo-bar { inset-inline-start: var(--space-3); inset-inline-end: auto; inset-block-end: calc(var(--demo-nav-user, 64px) + var(--space-3));
+    max-inline-size: calc(248px - 2 * var(--space-3)); }
+  html:has(.nav:not(.collapsed)) .nav-pages { padding-block-end: calc(var(--demo-bar-room, 56px) + var(--space-3)); }
+  html:has(.nav:not(.collapsed)) .main-col { padding-block-end: 0; }
+  html:has(.nav:not(.collapsed)) .drawer-body { padding-block-end: var(--space-4); }
+  html:has(.nav:not(.collapsed)) .scrim:not(.drawer-scrim) { padding-block-end: 0; }
+  html:has(.nav:not(.collapsed)) { scroll-padding-block-end: 0; }
+}

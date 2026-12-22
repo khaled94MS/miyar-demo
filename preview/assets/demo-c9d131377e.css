@@ -176,6 +176,7 @@ table.kpis { inline-size: 100%; border-collapse: collapse; font-size: var(--text
 .cards .score { white-space: nowrap; }
 /* Home rows on one line at 1280px and up (design expert, Dec 22): short cells don't wrap; chips sit side by side */
 .cards td { white-space: nowrap; }
+.cards thead th, .cards thead th.n { white-space: normal; }   /* headers may take two lines; the cells keep one */
 .cards td.wrap { white-space: normal; }   /* chips and names stack rather than widen the table */
 .cards td.wrap .chip, .cards .nm { white-space: nowrap; }
 .cards td.wrap .chip { display: inline-block; }

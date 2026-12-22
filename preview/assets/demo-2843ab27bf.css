@@ -20,7 +20,8 @@ button, input, select { font: inherit; color: inherit; }
 .main-col { flex: 1 1 auto; min-inline-size: 0; display: flex; flex-direction: column; }
 
 /* side menu */
-.nav { flex: 0 0 248px; inline-size: 248px; background: var(--nav-bg); color: var(--nav-ink); padding: var(--space-2) var(--space-3); display: flex; flex-direction: column; gap: var(--space-1); position: sticky; inset-block-start: 0; block-size: 100vh; overflow: hidden; }
+.nav { flex: 0 0 248px; inline-size: 248px; background: var(--nav-bg); border-inline-end: 1px solid var(--nav-active);   /* the edge shows in dark mode, where menu and page are close (design expert, Dec 22) */
+   color: var(--nav-ink); padding: var(--space-2) var(--space-3); display: flex; flex-direction: column; gap: var(--space-1); position: sticky; inset-block-start: 0; block-size: 100vh; overflow: hidden; }
 /* the page list takes the room left between the top and your name, and scrolls only when the screen is too short */
 .nav-pages { flex: 1 1 auto; min-block-size: 0; overflow-y: auto; display: flex; flex-direction: column; gap: var(--space-1); padding: 4px; margin-inline: -4px; }   /* 4px room so the keyboard focus ring (2px + 2px offset) isn't cut off by the scrolling list */
 .nav.collapsed { flex-basis: 64px; inline-size: 64px; padding-inline: var(--space-2); }
@@ -173,6 +174,11 @@ table.kpis { inline-size: 100%; border-collapse: collapse; font-size: var(--text
 .summary { display: flex; flex-direction: column; gap: var(--space-2); }
 .group h2 { margin: 0 0 var(--space-2); font-size: var(--text-md); font-weight: 600; }
 .cards .score { white-space: nowrap; }
+/* Home rows on one line at 1280px and up (design expert, Dec 22): short cells don't wrap; chips sit side by side */
+.cards td, .cards th[scope="row"] { white-space: nowrap; }
+.cards .attn { white-space: normal; min-inline-size: 140px; }
+.cards .attn .chip { white-space: nowrap; }
+.cards th.kpi { white-space: normal; min-inline-size: 160px; }
 /* numbers in the Verified column line up on the right in both languages (design expert, Dec 22) */
 .cards .score .num-cell { display: inline-block; min-inline-size: 4.2em; text-align: right; font-variant-numeric: tabular-nums; }
 .cards .num { font-variant-numeric: tabular-nums; }
@@ -455,10 +461,10 @@ bdi.num { display: inline-block; direction: ltr; unicode-bidi: isolate; font-var
 .ruler { position: relative; display: block; inline-size: 100%; max-inline-size: 520px; margin: 0; padding: 22px 0 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
 .ruler > span:not(.ruler-tip) { display: block; }
 .ruler:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; border-radius: var(--radius-sm); }
-.ruler-row { max-inline-size: 140px; min-inline-size: 96px; padding-block: 8px; }
+.ruler-row { max-inline-size: 120px; min-inline-size: 96px; padding-block: 4px 2px; }
 .ruler-row > .ruler-tip { inset-block-end: calc(100% - 2px); }
 .ruler-track { position: relative; block-size: 8px; border-radius: 2px; background: var(--line-soft); }
-.ruler-row .ruler-track { block-size: 6px; }
+.ruler-row .ruler-track { block-size: 4px; }
 .ruler-zone { position: absolute; inset-block: 0; }
 /* zone tints: about two fifths of each status color, so the bands read on screen, on paper and without color vision
    (design expert, Dec 22: a quarter was too pale in light mode and dim in dark mode); the zone names under the ruler
@@ -471,7 +477,7 @@ bdi.num { display: inline-block; direction: ltr; unicode-bidi: isolate; font-var
 .zone-green { background: color-mix(in srgb, var(--st-green) var(--zone-mix), var(--surface)); } .zone-blue { background: color-mix(in srgb, var(--st-blue) var(--zone-mix), var(--surface)); }
 .zone-top { background: color-mix(in srgb, var(--st-top) var(--zone-mix), var(--surface)); }
 .ruler-mark { position: absolute; inset-block: -5px; inline-size: 3px; margin-inline-start: -1.5px; border-radius: 1px; background: currentColor; box-shadow: 0 0 0 1.5px var(--surface); }   /* a surface-colored edge keeps the marker apart from a zone of its own color */
-.ruler-row .ruler-mark { inset-block: -4px; }
+.ruler-row .ruler-mark { inset-block: -3px; }
 .ruler-val { position: absolute; inset-block-end: calc(100% + 2px); inset-inline-start: 50%; transform: translateX(-50%); font-size: var(--text-sm); font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
 [dir="rtl"] .ruler-val { transform: translateX(50%); }
 .out-high .ruler-val { transform: none; inset-inline-start: auto; inset-inline-end: 0; }
@@ -484,6 +490,8 @@ bdi.num { display: inline-block; direction: ltr; unicode-bidi: isolate; font-var
 .ruler-ticks span:last-child { transform: none; inset-inline-start: auto !important; inset-inline-end: 0; }
 .ruler-tip { position: absolute; z-index: 4; inset-block-end: calc(100% + 2px); inset-inline-start: 0; display: none; max-inline-size: 320px; padding: var(--space-1) var(--space-2); border-radius: var(--radius-sm); background: var(--ink); color: var(--surface); font-size: var(--text-sm); line-height: 1.4; }
 .ruler:hover .ruler-tip, .ruler:focus-visible .ruler-tip, .ruler-open .ruler-tip { display: block; }
+.ruler.ruler-shut .ruler-tip { display: none; }   /* Escape hides the words even while the ruler keeps focus */
+.story-attn .lv-plain .shape { color: var(--ink-2); }
 .ruler-names { position: relative; block-size: 18px; margin-block-start: 2px; font-size: var(--text-xs); white-space: nowrap; }
 .ruler-names > span { position: absolute; transform: translateX(-50%); }
 [dir="rtl"] .ruler-names > span { transform: translateX(50%); }
@@ -528,8 +536,12 @@ html:has(.demo-bar) .scrim:not(.drawer-scrim) { padding-block-end: var(--demo-ro
    bar sits in the menu column, above the signed-in person, so it never covers the page. The menu list keeps room for
    it. Narrow screens and the folded menu keep the bar at the bottom corner, with the room under the page as before. */
 @media (min-width: 761px) {
-  html:has(.nav:not(.collapsed)) .demo-bar { inset-inline-start: var(--space-3); inset-inline-end: auto; inset-block-end: calc(var(--demo-nav-user, 64px) + var(--space-3));
-    max-inline-size: calc(248px - 2 * var(--space-3)); }
+  html:has(.nav:not(.collapsed)) .demo-bar { inset-inline-start: var(--space-3); inset-inline-end: auto; inset-block-end: calc(var(--demo-nav-user, 64px) + var(--space-2));
+    max-inline-size: calc(248px - 2 * var(--space-3)); flex-wrap: nowrap; justify-content: space-between; padding: var(--space-1) var(--space-2); }
+  /* one line in the menu (design expert, Dec 22: the full bar hid the Admin items); the account row under it already
+     names the person, so the "signed in as" words are kept for screen readers only */
+  html:has(.nav:not(.collapsed)) .demo-bar:has(.demo-blocked:not(:empty)) { flex-wrap: wrap; }   /* the "read only" note gets its own line */
+  html:has(.nav:not(.collapsed)) .demo-who { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   html:has(.nav:not(.collapsed)) .nav-pages { padding-block-end: calc(var(--demo-bar-room, 56px) + var(--space-3)); }
   html:has(.nav:not(.collapsed)) .main-col { padding-block-end: 0; }
   html:has(.nav:not(.collapsed)) .drawer-body { padding-block-end: var(--space-4); }

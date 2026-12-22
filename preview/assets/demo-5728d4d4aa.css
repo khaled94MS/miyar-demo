@@ -540,6 +540,9 @@ fieldset.checks legend { font-weight: 600; margin-block-end: var(--space-1); pad
 .scope-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-4); }
 .scope-line p { margin: 0; }
 .scope-line .field.inline { margin: 0; }
+/* a flex cell left the actions column's lines out of step with the row; keep it a table cell */
+.access td.row-actions, .roles td.row-actions { display: table-cell; }
+.ra-msg:empty { margin: 0; }
 
 /* demo page only: the "choose a person" page and the demo bar (tokens and logical properties, as in src/styles.css) */
 .demo-pick { min-block-size: 100vh; display: flex; align-items: center; justify-content: center; padding: var(--space-5); background: var(--bg, var(--surface)); color: var(--ink); }

@@ -175,10 +175,11 @@ table.kpis { inline-size: 100%; border-collapse: collapse; font-size: var(--text
 .group h2 { margin: 0 0 var(--space-2); font-size: var(--text-md); font-weight: 600; }
 .cards .score { white-space: nowrap; }
 /* Home rows on one line at 1280px and up (design expert, Dec 22): short cells don't wrap; chips sit side by side */
-.cards td, .cards th[scope="row"] { white-space: nowrap; }
-.cards .attn { white-space: normal; min-inline-size: 140px; }
-.cards .attn .chip { white-space: nowrap; }
-.cards th.kpi { white-space: normal; min-inline-size: 160px; }
+.cards td { white-space: nowrap; }
+.cards td.wrap { white-space: normal; }   /* chips and names stack rather than widen the table */
+.cards td.wrap .chip, .cards .nm { white-space: nowrap; }
+.cards td.wrap .chip { display: inline-block; }
+.cards .attn { min-inline-size: 120px; }
 /* numbers in the Verified column line up on the right in both languages (design expert, Dec 22) */
 .cards .score .num-cell { display: inline-block; min-inline-size: 4.2em; text-align: right; font-variant-numeric: tabular-nums; }
 .cards .num { font-variant-numeric: tabular-nums; }
@@ -522,6 +523,7 @@ bdi.num { display: inline-block; direction: ltr; unicode-bidi: isolate; font-var
 .demo-does { grid-column: 1 / -1; color: var(--ink-2); font-size: var(--text-sm); }
 .demo-bar { position: fixed; inset-block-end: var(--space-3); inset-inline-end: var(--space-3); z-index: 50; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); max-inline-size: min(560px, calc(100vw - 2 * var(--space-3))); padding: var(--space-2) var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); color: var(--ink); font-size: var(--text-sm); box-shadow: 0 2px 10px color-mix(in srgb, var(--ink) 12%, transparent); }
 .demo-blocked:empty { display: none; }
+.demo-tag-short { display: none; }
 .demo-blocked { flex-basis: 100%; font-weight: 600; }
 /* room under the page for the bar (its height is set by the bar itself), also when the browser scrolls to a focused button */
 html:has(.demo-bar) { scroll-padding-block-end: calc(var(--demo-bar-room, 56px) + 2 * var(--space-3)); }
@@ -540,6 +542,9 @@ html:has(.demo-bar) .scrim:not(.drawer-scrim) { padding-block-end: var(--demo-ro
     max-inline-size: calc(248px - 2 * var(--space-3)); flex-wrap: nowrap; justify-content: space-between; padding: var(--space-1) var(--space-2); }
   /* one line in the menu (design expert, Dec 22: the full bar hid the Admin items); the account row under it already
      names the person, so the "signed in as" words are kept for screen readers only */
+  html:has(.nav:not(.collapsed)) .demo-tag-long { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  html:has(.nav:not(.collapsed)) .demo-tag-short { display: inline; }
+  html:has(.nav:not(.collapsed)) .demo-bar .btn { white-space: nowrap; }
   html:has(.nav:not(.collapsed)) .demo-bar:has(.demo-blocked:not(:empty)) { flex-wrap: wrap; }   /* the "read only" note gets its own line */
   html:has(.nav:not(.collapsed)) .demo-who { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   html:has(.nav:not(.collapsed)) .nav-pages { padding-block-end: calc(var(--demo-bar-room, 56px) + var(--space-3)); }

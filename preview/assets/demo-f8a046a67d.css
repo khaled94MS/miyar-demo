@@ -178,9 +178,9 @@ table.kpis { inline-size: 100%; border-collapse: collapse; font-size: var(--text
 .cards td { white-space: nowrap; }
 .cards thead th, .cards thead th.n { white-space: normal; }   /* headers may take two lines; the cells keep one */
 .cards td.wrap { white-space: normal; }   /* chips and names stack rather than widen the table */
-.cards td.wrap .chip, .cards .nm { white-space: nowrap; }
+.cards td.wrap .chip { white-space: nowrap; }
 .cards td.wrap .chip { display: inline-block; }
-.cards .attn { min-inline-size: 120px; }
+.cards td { padding-inline: 6px; }
 .cards th.kpi { min-inline-size: 150px; }   /* Home names are scorecard names, shorter than KPI names */
 .cards td.wrap > .muted { white-space: nowrap; }
 /* numbers in the Verified column line up on the right in both languages (design expert, Dec 22) */

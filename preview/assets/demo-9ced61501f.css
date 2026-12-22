@@ -552,6 +552,9 @@ fieldset.role-pick .radio input { margin-block-start: 3px; }
 .story-big.words { font-size: var(--text-xl); letter-spacing: 0; }
 .brief-points .lv-plain .shape { color: var(--ink-2); }
 .brief-big.words { font-size: var(--text-xl); }
+/* Home rows one line high: the score, its level and the Provisional tag side by side; chips don't break inside */
+.score-main { display: inline-flex; flex-wrap: nowrap; align-items: baseline; gap: 6px; white-space: nowrap; }
+td.wrap .chip { white-space: nowrap; }
 
 /* demo page only: the "choose a person" page and the demo bar (tokens and logical properties, as in src/styles.css) */
 .demo-pick { min-block-size: 100vh; display: flex; align-items: center; justify-content: center; padding: var(--space-5); background: var(--bg, var(--surface)); color: var(--ink); }

@@ -173,7 +173,8 @@ table.kpis { inline-size: 100%; border-collapse: collapse; font-size: var(--text
 /* overview (7.2) */
 .summary { display: flex; flex-direction: column; gap: var(--space-2); }
 .group h2 { margin: 0 0 var(--space-2); font-size: var(--text-md); font-weight: 600; }
-.cards .score { white-space: nowrap; }
+.cards td.score { white-space: normal; }   /* the Provisional tag moves under the number when the column is narrow (1024–1280, English) */
+.cards .score-main, .cards .score .tag { white-space: nowrap; }
 /* Home rows on one line at 1280px and up (design expert, Dec 22): short cells don't wrap; chips sit side by side */
 .cards td { white-space: nowrap; }
 .cards thead th, .cards thead th.n { white-space: normal; }   /* headers may take two lines; the cells keep one */
@@ -181,7 +182,7 @@ table.kpis { inline-size: 100%; border-collapse: collapse; font-size: var(--text
 .cards td.wrap .chip { display: inline-block; }
 .cards td { padding-inline: 6px; }
 /* fixed shared columns: each group's table has the same widths, and the whole table fits 1280px with the menu open */
-table.cards { table-layout: fixed; }
+table.cards { table-layout: fixed; min-inline-size: 960px; }   /* below about 1100px wide the table scrolls in its own frame instead of cells running together (technical expert, Dec 22) */
 .cards .c-name { inline-size: 15%; } .cards .c-score { inline-size: 22%; } .cards .c-chg { inline-size: 9%; } .cards .c-trend { inline-size: 9%; }
 .cards .c-prog { inline-size: 7%; } .cards .c-wait { inline-size: 14%; } .cards .c-attn { inline-size: 13%; } .cards .c-rev { inline-size: 11%; }
 .cards th.kpi { min-inline-size: 0; }
@@ -520,6 +521,10 @@ bdi.num { display: inline-block; direction: ltr; unicode-bidi: isolate; font-var
   .nav-item { min-block-size: 26px; }
   .nav-group + .nav-group { margin-block-start: var(--space-1); }
 }
+
+/* print: a table frame grows to its table instead of scrolling, so a narrow page never cuts the right-hand columns
+   (technical expert, Dec 22) */
+@media print { .table-wrap { overflow: visible; } }
 
 /* demo page only: the "choose a person" page and the demo bar (tokens and logical properties, as in src/styles.css) */
 .demo-pick { min-block-size: 100vh; display: flex; align-items: center; justify-content: center; padding: var(--space-5); background: var(--bg, var(--surface)); color: var(--ink); }

@@ -193,7 +193,7 @@ table.cards { table-layout: fixed; min-inline-size: 860px; }   /* round 2: fits 
 .cards th.kpi { min-inline-size: 0; }
 .cards td.wrap .chip { max-inline-size: 100%; white-space: normal; }
 .cards td.wrap > .muted { white-space: normal; }   /* round 3: "No reviewer yet" wraps instead of running past its column at 1280 */
-.cards td.n.wrap > .muted { display: block; overflow-wrap: anywhere; text-align: start; }   /* round 9: "Last quarter not final yet" stays in the trend column */
+.cards td.n.wrap > .muted { display: block; overflow-wrap: anywhere; text-align: start; padding-inline-end: 8px; }   /* round 10: a gap before the next column in Arabic too */   /* round 9: "Last quarter not final yet" stays in the trend column */
 .cards td { overflow-wrap: anywhere; }
 .cards td .btn.small { white-space: nowrap; padding-inline: 6px; }
 /* numbers in the Verified column line up on the right in both languages (design expert, Dec 22) */

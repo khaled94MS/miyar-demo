@@ -58,7 +58,7 @@ button, input, select { font: inherit; color: inherit; }
 .avatar { flex: 0 0 auto; inline-size: 32px; block-size: 32px; border-radius: 50%; background: var(--nav-active); display: inline-flex; align-items: center; justify-content: center; font-weight: 600; font-size: var(--text-dense); }
 .who { display: flex; flex-direction: column; line-height: 1.25; flex: 1 1 auto; min-inline-size: 0; }
 /* the name wraps instead of being cut off (design list v52 #3); a long email still ends in … and shows whole on hover */
-.who > .who-name { overflow-wrap: anywhere; }
+.who > .who-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }   /* one line, so the menu fits 1360 × 860 in Arabic too; the full name is its tooltip (design expert, #27 check) */
 .who > .email { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .who > .email { text-align: start; }
 [dir="rtl"] .who > .email { text-align: end; }

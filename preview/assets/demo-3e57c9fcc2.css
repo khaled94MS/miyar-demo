@@ -185,11 +185,11 @@ table.kpis { inline-size: 100%; border-collapse: collapse; font-size: var(--text
 .cards thead th, .cards thead th.n { white-space: normal; }   /* headers may take two lines; the cells keep one */
 .cards td.wrap { white-space: normal; }   /* chips and names stack rather than widen the table */
 .cards td.wrap .chip { display: inline-block; }
-.cards td { padding-inline: 6px; }
+.cards td { padding-inline: 4px; }
 /* fixed shared columns: each group's table has the same widths, and the whole table fits 1280px with the menu open */
-table.cards { table-layout: fixed; min-inline-size: 960px; }   /* below about 1100px wide the table scrolls in its own frame instead of cells running together (technical expert, Dec 22) */
-.cards .c-name { inline-size: 14%; } .cards .c-score { inline-size: 19%; } .cards .c-chg { inline-size: 8%; } .cards .c-trend { inline-size: 8%; }
-.cards .c-prog { inline-size: 8%; } .cards .c-step { inline-size: 10%; } .cards .c-wait { inline-size: 11%; }   /* "x / y KPIs" fits in Arabic too (Claude Code check of #23) */ .cards .c-attn { inline-size: 13%; } .cards .c-rev { inline-size: 9%; }   /* Step column added, workflows round 1 */
+table.cards { table-layout: fixed; min-inline-size: 860px; }   /* round 2: fits 1280 with the menu open, with the Step column */   /* below about 1100px wide the table scrolls in its own frame instead of cells running together (technical expert, Dec 22) */
+.cards .c-name { inline-size: 14%; } .cards .c-score { inline-size: 18%; } .cards .c-chg { inline-size: 8%; } .cards .c-trend { inline-size: 8%; }
+.cards .c-prog { inline-size: 8%; } .cards .c-step { inline-size: 10%; } .cards .c-wait { inline-size: 11%; }   /* "x / y KPIs" fits in Arabic too (Claude Code check of #23) */ .cards .c-attn { inline-size: 13%; } .cards .c-rev { inline-size: 10%; }   /* Step column added, workflows round 1 */
 .cards th.kpi { min-inline-size: 0; }
 .cards td.wrap .chip { max-inline-size: 100%; white-space: normal; }
 .cards td.wrap > .muted { white-space: nowrap; }

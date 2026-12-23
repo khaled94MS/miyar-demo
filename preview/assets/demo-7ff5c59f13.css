@@ -188,8 +188,8 @@ table.kpis { inline-size: 100%; border-collapse: collapse; font-size: var(--text
 .cards td { padding-inline: 6px; }
 /* fixed shared columns: each group's table has the same widths, and the whole table fits 1280px with the menu open */
 table.cards { table-layout: fixed; min-inline-size: 960px; }   /* below about 1100px wide the table scrolls in its own frame instead of cells running together (technical expert, Dec 22) */
-.cards .c-name { inline-size: 15%; } .cards .c-score { inline-size: 22%; } .cards .c-chg { inline-size: 9%; } .cards .c-trend { inline-size: 9%; }
-.cards .c-prog { inline-size: 8%; } .cards .c-wait { inline-size: 13%; }   /* "x / y KPIs" fits in Arabic too (Claude Code check of #23) */ .cards .c-attn { inline-size: 13%; } .cards .c-rev { inline-size: 11%; }
+.cards .c-name { inline-size: 14%; } .cards .c-score { inline-size: 19%; } .cards .c-chg { inline-size: 8%; } .cards .c-trend { inline-size: 8%; }
+.cards .c-prog { inline-size: 8%; } .cards .c-step { inline-size: 10%; } .cards .c-wait { inline-size: 11%; }   /* "x / y KPIs" fits in Arabic too (Claude Code check of #23) */ .cards .c-attn { inline-size: 13%; } .cards .c-rev { inline-size: 9%; }   /* Step column added, workflows round 1 */
 .cards th.kpi { min-inline-size: 0; }
 .cards td.wrap .chip { max-inline-size: 100%; white-space: normal; }
 .cards td.wrap > .muted { white-space: nowrap; }
@@ -582,6 +582,13 @@ td.wrap .chip { white-space: nowrap; }
 .answer-box { display: flex; flex-direction: column; gap: var(--space-2); }
 .answer-box textarea { inline-size: 100%; padding: var(--space-2); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); color: var(--ink); font: inherit; }
 .nav-item { position: relative; }
+
+/* workflows round 1 (design expert): due dates in the inbox, the bell in the top bar */
+.inbox-due { margin: 2px 0; font-size: var(--text-sm); }
+.inbox-due.late { font-weight: 600; }
+.bell { position: relative; display: inline-flex; align-items: center; gap: 4px; text-decoration: none; color: inherit; padding: 4px 6px; border-radius: 6px; }
+.bell .nav-count { position: static; }
+.close-sign { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; margin: 4px 0; }
 
 /* demo page only: the "choose a person" page and the demo bar (tokens and logical properties, as in src/styles.css) */
 .demo-pick { min-block-size: 100vh; display: flex; align-items: center; justify-content: center; padding: var(--space-5); background: var(--bg, var(--surface)); color: var(--ink); }

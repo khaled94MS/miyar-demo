@@ -189,7 +189,7 @@ table.kpis { inline-size: 100%; border-collapse: collapse; font-size: var(--text
 /* fixed shared columns: each group's table has the same widths, and the whole table fits 1280px with the menu open */
 table.cards { table-layout: fixed; min-inline-size: 960px; }   /* below about 1100px wide the table scrolls in its own frame instead of cells running together (technical expert, Dec 22) */
 .cards .c-name { inline-size: 15%; } .cards .c-score { inline-size: 22%; } .cards .c-chg { inline-size: 9%; } .cards .c-trend { inline-size: 9%; }
-.cards .c-prog { inline-size: 7%; } .cards .c-wait { inline-size: 14%; } .cards .c-attn { inline-size: 13%; } .cards .c-rev { inline-size: 11%; }
+.cards .c-prog { inline-size: 8%; } .cards .c-wait { inline-size: 13%; }   /* "x / y KPIs" fits in Arabic too (Claude Code check of #23) */ .cards .c-attn { inline-size: 13%; } .cards .c-rev { inline-size: 11%; }
 .cards th.kpi { min-inline-size: 0; }
 .cards td.wrap .chip { max-inline-size: 100%; white-space: normal; }
 .cards td.wrap > .muted { white-space: nowrap; }
@@ -427,7 +427,9 @@ table.kpis caption:not(.sr-only) { caption-side: top; text-align: start; font-we
 .kpi-card-name { font-weight: 600; color: var(--ink); }
 .kpi-card-score { display: flex; gap: var(--space-2); align-items: baseline; font-size: var(--text-xl); font-weight: 600; font-variant-numeric: tabular-nums; }
 @media (max-width: 720px) { .slide { aspect-ratio: auto; } }
-@media print { .slide { break-after: page; border: 0; } }
+/* print: one slide per sheet with no blank sheet after the last one, and no fill, so the watermark behind the content
+   shows on every slide (Claude Code check of #23: the slides' white fill hid it, and the last break added a blank page) */
+@media print { .slide { break-after: page; border: 0; background: transparent; overflow: visible; } .slide:last-of-type { break-after: auto; } }
 /* Organization setup (7.10) */
 .orgsetup { display: flex; flex-direction: column; gap: var(--space-4); }
 .orgsetup .intro { margin: 0; }

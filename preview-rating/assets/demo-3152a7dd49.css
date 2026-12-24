@@ -587,6 +587,7 @@ td.wrap .chip { white-space: nowrap; }
 .ratings .intro, .rs > p { margin: 0; }
 .rt-row { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-3) var(--space-4); }
 .rt-state { white-space: nowrap; }
+.rt-mark { inline-size: .8em; block-size: .8em; vertical-align: -.04em; }
 .rt-needs_check, .rt-draft { font-weight: 600; }
 .rt-needs_check { white-space: normal; }
 .rt-move { white-space: nowrap; }
@@ -606,7 +607,7 @@ td.wrap .chip { white-space: nowrap; }
 .rt-history > summary { font-weight: 600; color: var(--ink); min-block-size: 32px; }
 .rt-notes p { margin: 4px 0 0; font-size: var(--text-sm); }
 .rt-note { max-inline-size: 720px; }
-.ratings .tabs + .panel, .ratings .pf-body > .rt-print + .panel, .ratings .pf-body > .panel:first-child { border-block-start: 0; padding-block-start: 0; }
+.ratings .tabs + .panel, .ratings .pf-body > .rt-print + .panel, .ratings .pf-body > .panel:first-child, .my-rating .pf-body > .panel:first-of-type { border-block-start: 0; padding-block-start: 0; }
 .my-rating .panel { display: grid; gap: var(--space-4); }
 .my-rating .panel :is(h2, h3) { margin: 0; font-size: var(--text); }
 .rt-pre { margin: 0; white-space: pre-wrap; }
@@ -624,9 +625,15 @@ td.wrap .chip { white-space: nowrap; }
 .rs { display: flex; flex-direction: column; gap: var(--space-4); }
 .rs h3 { margin: var(--space-4) 0 var(--space-1); font-size: var(--text); }
 .rs-bi { display: grid; grid-template-columns: repeat(2, minmax(140px, 1fr)); gap: var(--space-2); }
-.rs-table td { vertical-align: middle; }
+.rs-table td, .rs-table tbody th { vertical-align: middle; }
 .rs-table { margin-block-end: var(--space-2); }
 .rs-label { font-weight: 600; }
+.rt-row.rs-split { align-items: center; }
+.rs-when { margin-block-start: var(--space-3); }
+.ratings .rs-bi input { inline-size: 100%; }
+.ratings .field select { max-inline-size: 280px; }
+.rs-form > .field { margin-block-end: var(--space-3); }
+.rs-form > .field.wide { max-inline-size: 900px; }
 .rs-lab { display: grid; gap: 4px; justify-items: start; }
 .rs input.short { inline-size: 84px; }
 @media (max-width: 720px) { .rs-bi { grid-template-columns: 1fr; } .rt-row .rt-reason { grid-auto-flow: row; } .rt-bar-btns { margin-inline-start: 0; } }

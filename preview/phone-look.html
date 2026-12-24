@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Miyar demo, phone width</title>
+<style>body{margin:0;font:12px/1.4 monospace;display:flex;gap:12px;align-items:flex-start}iframe{border:0;outline:1px solid #888;flex:none}pre{white-space:pre-wrap;margin:0;max-width:900px}</style></head><body>
+<iframe id="f" title="Miyar at phone width"></iframe><pre id="out">starting</pre>
+<script>
+const Q=new URLSearchParams(location.search),W=+(Q.get('w')||390),f=document.getElementById('f'),out=document.getElementById('out');
+f.width=W;f.height=+(Q.get('h')||840);
+const B=Q.get('b')?JSON.parse('['+Q.get('b')+']'):null,LONG=Q.get('long')==='1';
+const sleep=ms=>new Promise(r=>setTimeout(r,ms)),log=[];const say=s=>{log.push(s);out.textContent=log.join('\n');};
+const N=[['Did not reach the target this year','لم يصل إلى المستهدف هذه السنة'],['Reached part of the target','وصل إلى جزء من المستهدف'],['Reached the target','وصل إلى المستهدف'],['Went past the target','تجاوز المستهدف'],['Far past the target','تجاوز المستهدف بكثير']].map(x=>({en:x[0],ar:x[1]}));
+async function open(lang,person,theme){
+  localStorage.setItem('miyar.prefs.v1',JSON.stringify({lang,theme:theme||'light',navCollapsed:false}));
+  let html=await (await fetch('index.html',{cache:'no-store'})).text();
+  const patch=`<base href="${new URL('.',location.href).href}"><script>{const B=${JSON.stringify(B)},N=${LONG?JSON.stringify(N):'null'},of=window.fetch.bind(window);window.fetch=async(u,i)=>{const r=await of(u,i);if(!String(u).includes('answers')||(!B&&!N))return r;const d=await r.json();const walk=o=>{if(o&&typeof o==='object'){if(B&&Array.isArray(o.boundaries)&&o.boundaries.length===4)o.boundaries=B;if(N&&o.scoring&&typeof o.scoring==='object'&&!Array.isArray(o.scoring))o.scoring.names=N;for(const k in o)walk(o[k]);}};walk(d.bodies);return new Response(JSON.stringify(d),{status:200});};}<\/script>`;
+  html=html.replace('<head>','<head>'+patch);f.srcdoc=html;await new Promise(r=>f.onload=r);
+  const D=()=>f.contentDocument;
+  for(let i=0;i<100&&!D().querySelector('.demo-person');i++)await sleep(100);
+  const names={layla:0,sara:1,omar:2,huda:3,faisal:4,abdullah:5,noura:6};
+  D().querySelectorAll('.demo-person')[names[person]].click();
+  for(let i=0;i<60&&!D().querySelector('.nav-item, nav a');i++)await sleep(100);await settle();
+}
+const doc=()=>f.contentDocument;
+async function settle(){let last='',same=0;for(let i=0;i<40&&same<3;i++){await sleep(150);const n=doc().getElementById('root').innerHTML.length+'';same=n===last?same+1:0;last=n;}}
+const G=()=>f.contentWindow;
+const hiddenSr=e=>!!e.closest('.sr-only,.sr-only-input')||(()=>{const c=G().getComputedStyle(e);return c.clipPath==='inset(50%)';})();
+function vis(e){for(let x=e;x&&x!==doc().documentElement;x=x.parentElement){const c=G().getComputedStyle(x);if(c.display==='none'||c.visibility==='hidden'||+c.opacity===0||c.clipPath==='inset(50%)')return false;}return true;}
+const name=e=>e.tagName.toLowerCase()+(typeof e.className==='string'&&e.className?'.'+e.className.trim().split(/\s+/).join('.'):'');
+const scroller=e=>{for(let x=e.parentElement;x&&x!==doc().body;x=x.parentElement){const o=G().getComputedStyle(x).overflowX;if(o==='auto'||o==='scroll')return x;}return null;};
+const fixedIn=e=>{for(let x=e;x&&x!==doc().body;x=x.parentElement){const p=G().getComputedStyle(x).position;if(p==='fixed'||p==='sticky')return x;}return null;};
+function measure(what){
+  const d=doc(),h=d.documentElement,bad=[];
+  const vw=h.clientWidth;if(h.scrollWidth>vw)bad.push(`PAGE scrolls sideways ${h.scrollWidth}>${vw}`);
+  const scr=new Set();
+  const texts=[];const w=d.createTreeWalker(d.body,NodeFilter.SHOW_TEXT);let n;
+  while(n=w.nextNode()){if(!n.data.trim())continue;const e=n.parentElement;if(!e||/^(SCRIPT|STYLE|NOSCRIPT|OPTION)$/.test(e.tagName)||!vis(e))continue;const r=d.createRange();r.selectNodeContents(n);const box=[...r.getClientRects()].filter(b=>b.width>1);if(!box.length)continue;const s=scroller(e);
+    for(const b of box){if(!s&&(b.right>vw+0.5||b.left<-0.5)){bad.push(`OFF ${Math.round(b.left)}..${Math.round(b.right)} ${name(e)} "${n.data.trim().slice(0,40)}"`);break;}
+      if(s){const q=s.getBoundingClientRect();if(b.right>q.right+0.5||b.left<q.left-0.5)scr.add(name(s)+' '+s.scrollWidth+'/'+s.clientWidth);}}
+    texts.push({e,n,box,fx:fixedIn(e),s});}
+  for(const e of d.body.querySelectorAll('*')){const c=G().getComputedStyle(e);if(e instanceof G().SVGElement)continue;
+    const r=e.getBoundingClientRect();if(r.width>0&&(r.right>vw+1||r.left<-1)&&!scroller(e)&&vis(e)&&/^(BUTTON|INPUT|SELECT|A|TABLE|SVG|IMG|TEXTAREA)$/.test(e.tagName))bad.push(`OFFBOX ${Math.round(r.left)}..${Math.round(r.right)} ${name(e)}`);
+    if((c.overflowX==='hidden'||c.overflowX==='clip')&&e.scrollWidth>e.clientWidth+1&&e.clientWidth>1&&vis(e)&&e.textContent.trim())bad.push(`CUT ${e.scrollWidth}/${e.clientWidth} ${name(e)} "${e.textContent.trim().slice(0,40)}"`);}
+  // text on text
+  const flat=[];texts.forEach(t=>{if(!t.fx)t.box.forEach(b=>flat.push({t,b}));});flat.sort((a,b)=>a.b.top-b.b.top);const seen=new Set();
+  const clip=(x)=>{const s=x.t.s;if(!s)return x.b;const q=s.getBoundingClientRect();return{left:Math.max(x.b.left,q.left),right:Math.min(x.b.right,q.right),top:x.b.top,bottom:x.b.bottom};};
+  for(let i=0;i<flat.length;i++)for(let j=i+1;j<flat.length&&flat[j].b.top<flat[i].b.bottom-3;j++){if(flat[i].t.n===flat[j].t.n)continue;const a=clip(flat[i]),b=clip(flat[j]);
+    if(Math.min(a.right,b.right)-Math.max(a.left,b.left)>1.5&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>3.5){const k=`OVER ${name(flat[i].t.e)} "${flat[i].t.n.data.trim().slice(0,24)}" / ${name(flat[j].t.e)} "${flat[j].t.n.data.trim().slice(0,24)}"`;if(!seen.has(k)){seen.add(k);bad.push(k);}}}
+  // charts' own words past their slide or frame
+  for(const e of d.querySelectorAll('.slide')){if(e.scrollWidth>e.clientWidth+1)bad.push(`SLIDE ${e.scrollWidth}/${e.clientWidth} ${(e.textContent||'').slice(0,40)}`);}
+  const u=[...new Set(bad)];say(`${u.length?'!!':'ok'} ${what}${scr.size?'  [tables that scroll: '+[...scr].join(', ')+']':''}`);u.slice(0,14).forEach(b=>say('     '+b));if(u.length>14)say('     … '+(u.length-14)+' more');
+}
+const press=async e=>{e.click();await settle();};
+async function extras(what,deep){
+  const d=doc();
+  for(const [i,b] of [...d.querySelectorAll('main .chart-head .btn')].entries()){if(!b.isConnected)continue;await press(b);}
+  if(d.querySelector('main .chart-head .btn')){measure(what+' charts as tables');for(const b of [...d.querySelectorAll('main .chart-head .btn')])await press(b);}
+  for(const s of [...d.querySelectorAll('main details:not([open])')])s.open=true;await sleep(100);if(d.querySelector('main details'))measure(what+' all opened');
+  for(const t of [...d.querySelectorAll('main [role=tab]:not([aria-selected=true])')]){if(!t.isConnected)continue;const l=t.textContent.trim().slice(0,20);await press(t);measure(what+' tab '+l);}
+}
+const go=async href=>{const a=[...doc().querySelectorAll('a')].find(x=>x.getAttribute('href')===href||x.getAttribute('href').split('?')[0]===href);if(!a)return false;await press(a);return true;};
+async function walk(lang,person,theme){
+  await open(lang,person,theme);const p=`${lang} ${person}${theme?' '+theme:''}`;
+  const links=[...new Set([...doc().querySelectorAll('nav a, .nav a')].map(a=>a.getAttribute('href').split('?')[0]))];
+  const only=Q.get('only')?Q.get('only').split(','):null;
+  for(const l of links){if(only&&!only.includes(l))continue;if(!await go(l)){say('?? '+l);continue;}measure(`${p} ${l}`);await extras(`${p} ${l}`);
+    if(l==='/scorecards'){const cards=[...new Set([...doc().querySelectorAll('main a[href*="/scorecards/"]')].map(a=>a.getAttribute('href')))];
+      for(const c of cards.slice(0,+(Q.get('cards')||3))){if(!await go(c)){await go('/scorecards');if(!await go(c))continue;}const w=`${p} ${c.split('?')[0]}`;measure(w);await extras(w);
+        const rows=[...doc().querySelectorAll('main table button, main table a')].filter(vis).slice(0,40);const pick=[rows[0],rows[5],rows[10]].filter(Boolean);
+        for(const r of pick){if(!r.isConnected)continue;await press(r);const dr=doc().querySelector('[role=dialog]');if(dr){measure(w+' drawer '+r.textContent.trim().slice(0,24));const x=doc().querySelector('[role=dialog] button[aria-label], [role=dialog] .drawer-close');doc().dispatchEvent(new (G().KeyboardEvent)('keydown',{key:'Escape',bubbles:true}));await settle();if(doc().querySelector('[role=dialog]')&&x)await press(x);}}
+        await go('/scorecards');}}
+    if(l==='/presentations'){const ds=[...doc().querySelectorAll('main a[href*="/presentations/"]')].map(a=>a.getAttribute('href'));for(const c of ds.slice(0,2)){if(await go(c)){measure(`${p} ${c.split('?')[0]}`);await extras(`${p} ${c.split('?')[0]}`);}await go('/presentations');}}
+  }
+}
+(async()=>{try{
+  if(Q.get('show')){await open(Q.get('lang')||'en',Q.get('person')||'sara',Q.get('theme'));for(const s of Q.get('show').split('|')){if(s.startsWith('/'))await go(s);else if(s.startsWith('y'))G().scrollTo(0,+s.slice(1));else{const e=doc().querySelector(s);if(e)e.scrollIntoView({block:'start'});}await sleep(200);}
+    if(Q.get('focus')){const e=doc().querySelector(Q.get('focus'));e&&e.focus();}out.textContent='shown';out.style.display=Q.get('quiet')?'none':'';return;}
+  for(const l of (Q.get('lang')||'en,ar').split(','))for(const p of (Q.get('person')||'sara').split(','))await walk(l,p,Q.get('theme'));say('DONE');
+}catch(e){say('ERR '+e.stack);}})();
+</script></body></html>

@@ -636,6 +636,7 @@ td.wrap .chip { white-space: nowrap; }
 .rs-form > .field.wide { max-inline-size: 900px; }
 .rs-lab { display: grid; gap: 4px; justify-items: start; }
 .rs input.short { inline-size: 84px; }
+@media (max-width: 760px) { .rt-bar { margin-inline: calc(-1 * var(--space-3)); padding-inline: var(--space-3); } }
 @media (max-width: 720px) { .rs-bi { grid-template-columns: 1fr; } .rt-row .rt-reason { grid-auto-flow: row; } .rt-bar-btns { margin-inline-start: 0; } }
 
 .rt-print { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--space-3); }

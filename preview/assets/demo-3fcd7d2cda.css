@@ -63,6 +63,8 @@ button, input, select { font: inherit; color: inherit; }
 .who > .email { text-align: start; }
 [dir="rtl"] .who > .email { text-align: end; }
 .who-name { font-weight: 600; color: var(--nav-strong); }
+[dir="ltr"] .who > .who-name { text-align: left; }   /* the name keeps its own direction (dir=auto), so a long one is cut at its end, */
+[dir="rtl"] .who > .who-name { text-align: right; }   /* and it stays on the menu's start side (design expert, #27 check) */
 .nav-btn { min-block-size: 32px; padding-inline: 8px; border-radius: var(--radius-sm); border: 1px solid var(--nav-active); background: transparent; color: var(--nav-ink); font-size: var(--text-dense); cursor: pointer; }
 .nav-btn:hover { background: var(--nav-active); }
 

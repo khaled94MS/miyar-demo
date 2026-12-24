@@ -49,22 +49,25 @@ function measure(what){
 }
 const press=async e=>{e.click();await settle();};
 async function extras(what,deep){
-  const d=doc();
+  const d=doc();await tips(what);if(Q.get('deep'))await toggles(what);
   for(const [i,b] of [...d.querySelectorAll('main .chart-head .btn')].entries()){if(!b.isConnected)continue;await press(b);}
   if(d.querySelector('main .chart-head .btn')){measure(what+' charts as tables');for(const b of [...d.querySelectorAll('main .chart-head .btn')])await press(b);}
   for(const s of [...d.querySelectorAll('main details:not([open])')])s.open=true;await sleep(100);if(d.querySelector('main details'))measure(what+' all opened');
   for(const t of [...d.querySelectorAll('main [role=tab]:not([aria-selected=true])')]){if(!t.isConnected)continue;const l=t.textContent.trim().slice(0,20);await press(t);measure(what+' tab '+l);}
 }
+const esc=async()=>{const x=doc().querySelector('[role=dialog]');if(!x)return;x.dispatchEvent(new (G().KeyboardEvent)('keydown',{key:'Escape',bubbles:true,cancelable:true}));await settle();const y=doc().querySelector('[role=dialog] .drawer-head button');if(y)await press(y);};
+async function drawers(w){const n=doc().querySelectorAll('main button.kpi-name').length;let seen=0;for(let i=0;i<Math.min(n,+(Q.get('rows')||4));i++){const r=doc().querySelectorAll('main button.kpi-name')[i];if(!r)break;const l=r.textContent.trim().slice(0,22);await press(r);const dr=doc().querySelector('[role=dialog]');if(!dr)continue;seen++;for(const s of dr.querySelectorAll('details'))s.open=true;await sleep(60);measure(w+' panel '+l);await esc();}say(`   (${seen} of ${n} side panels opened)`);}
+async function toggles(w){const sel='main button[aria-pressed="false"], main button[aria-expanded="false"]';const n=Math.min(doc().querySelectorAll(sel).length,+(Q.get('tog')||12));const labels=[...doc().querySelectorAll(sel)].slice(0,n).map(b=>b.textContent.trim().slice(0,30));for(const l of labels){const b=[...doc().querySelectorAll(sel)].find(x=>x.textContent.trim().slice(0,30)===l);if(!b)continue;await press(b);if(doc().querySelector('[role=dialog]')){measure(w+' panel '+l);await esc();}else measure(w+' after '+l);}}
+async function tips(w){let bad=0,n=0;for(const e of doc().querySelectorAll('main .ch-pt, main .ruler-band')){e.focus({preventScroll:true});await sleep(15);const t=e.querySelector('.ch-tip, .ruler-tip');if(!t||G().getComputedStyle(t).display==='none')continue;n++;const r=t.getBoundingClientRect(),h=doc().documentElement;if(r.left<0||r.right>h.clientWidth||h.scrollWidth>h.clientWidth){bad++;say(`!!   words ${Math.round(r.left)}..${Math.round(r.right)} page ${h.scrollWidth} "${t.textContent.slice(0,40)}"`);}e.blur();}if(n)say(`${bad?'!!':'ok'} ${w} words of ${n} points and rulers inside the screen`);}
 const go=async href=>{const a=[...doc().querySelectorAll('a')].find(x=>x.getAttribute('href')===href||x.getAttribute('href').split('?')[0]===href);if(!a)return false;await press(a);return true;};
 async function walk(lang,person,theme){
   await open(lang,person,theme);const p=`${lang} ${person}${theme?' '+theme:''}`;
   const links=[...new Set([...doc().querySelectorAll('nav a, .nav a')].map(a=>a.getAttribute('href').split('?')[0]))];
   const only=Q.get('only')?Q.get('only').split(','):null;
-  for(const l of links){if(only&&!only.includes(l))continue;if(!await go(l)){say('?? '+l);continue;}measure(`${p} ${l}`);await extras(`${p} ${l}`);
+  for(const l of links){if(only&&!only.includes(l))continue;if(!await go(l)){say('?? '+l);continue;}measure(`${p} ${l}`);await extras(`${p} ${l}`);if(Q.get('deep')&&l!=='/scorecards'&&doc().querySelector('main button.kpi-name'))await drawers(`${p} ${l}`);
     if(l==='/scorecards'){const cards=[...new Set([...doc().querySelectorAll('main a[href*="/scorecards/"]')].map(a=>a.getAttribute('href')))];
       for(const c of cards.slice(0,+(Q.get('cards')||3))){if(!await go(c)){await go('/scorecards');if(!await go(c))continue;}const w=`${p} ${c.split('?')[0]}`;measure(w);await extras(w);
-        const rows=[...doc().querySelectorAll('main table button, main table a')].filter(vis).slice(0,40);const pick=[rows[0],rows[5],rows[10]].filter(Boolean);
-        for(const r of pick){if(!r.isConnected)continue;await press(r);const dr=doc().querySelector('[role=dialog]');if(dr){measure(w+' drawer '+r.textContent.trim().slice(0,24));const x=doc().querySelector('[role=dialog] button[aria-label], [role=dialog] .drawer-close');doc().dispatchEvent(new (G().KeyboardEvent)('keydown',{key:'Escape',bubbles:true}));await settle();if(doc().querySelector('[role=dialog]')&&x)await press(x);}}
+        await drawers(w);
         await go('/scorecards');}}
     if(l==='/presentations'){const ds=[...doc().querySelectorAll('main a[href*="/presentations/"]')].map(a=>a.getAttribute('href'));for(const c of ds.slice(0,2)){if(await go(c)){measure(`${p} ${c.split('?')[0]}`);await extras(`${p} ${c.split('?')[0]}`);}await go('/presentations');}}
   }
